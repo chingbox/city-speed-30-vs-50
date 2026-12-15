@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="30 或 50 km/h？以威爾斯官方監測與歐洲城市資料，理解慢速城市真正付出的時間與換得的安全。">
+  <meta name="theme-color" content="#0b0f12">
+  <title>30 或 50 km/h？慢速城市的時間真相</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#story">跳到主要內容</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="回到頁首">
+      <span class="brand-mark">30</span>
+      <span>慢速城市實證</span>
+    </a>
+    <nav aria-label="章節導覽">
+      <a href="#time">時間</a>
+      <a href="#wales">威爾斯</a>
+      <a href="#safety">安全</a>
+      <a href="#evidence">證據</a>
+    </nav>
+  </header>
+
+  <main id="story">
+    <section id="top" class="hero chapter" data-nav="top">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">30 km/h vs. 50 km/h</p>
+          <h1 class="phrase-title"><span class="phrase">慢一點，</span><br><em><span class="phrase">真的會</span><span class="phrase">晚很多嗎？</span></em></h1>
+          <p class="lead">城市降速最常遇到的反對理由是「浪費時間」。但在號誌、路口與壅塞主導速度的城市裡，速限不等於平均車速。</p>
+          <a class="primary-link" href="#time">先算算看你會慢多少</a>
+        </div>
+
+        <div class="hero-road" aria-label="50與30公里速限的道路動畫">
+          <div class="speed-sign sign-50">50</div>
+          <div class="speed-sign sign-30">30</div>
+          <div class="road road-fast"><span class="car car-fast"></span></div>
+          <div class="road road-slow"><span class="car car-slow"></span></div>
+          <div class="hero-stat">
+            <span>理論最大差距</span>
+            <strong>48 秒／公里</strong>
+            <small>僅在全程能穩定維持速限時成立</small>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span>SCROLL</div>
+    </section>
+
+    <section id="time" class="chapter calculator-section" data-nav="time">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01｜先從算術開始</p>
+        <h2 class="phrase-title"><span class="phrase">48 秒是</span><span class="phrase">理論上限，</span><br><span class="phrase">不是每公里</span><span class="phrase">固定代價</span></h2>
+        <p>一公里以50 km/h行駛需72秒，以30 km/h需120秒。差距只有在路況原本容許你全程維持50 km/h時才會出現。</p>
+      </div>
+
+      <div class="calculator reveal" aria-labelledby="calculator-title">
+        <div class="controls">
+          <h3 id="calculator-title">你的行程會差多少？</h3>
+          <label for="distance">行程距離 <output id="distanceOut">5 km</output></label>
+          <input id="distance" type="range" min="1" max="30" step="1" value="5">
+
+          <label for="openShare">真正能開到50的路段比例 <output id="openShareOut">30%</output></label>
+          <input id="openShare" type="range" min="0" max="100" step="5" value="30">
+          <p class="hint">紅綠燈、轉彎、排隊與找車位的時間不受速限直接控制。</p>
+        </div>
+
+        <div class="result-panel" aria-live="polite">
+          <p>估計增加</p>
+          <strong><span id="lossMinutes">1</span><small> 分 </small><span id="lossSeconds">12</span><small> 秒</small></strong>
+          <div class="comparison-track">
+            <div class="comparison-fill" id="comparisonFill"></div>
+          </div>
+          <p id="calcExplain">5公里行程中，假設1.5公里原本可穩定維持50 km/h。</p>
+          <p class="max-note">純理論上限：<b id="maxLoss">4分00秒</b></p>
+        </div>
+      </div>
+
+      <div class="city-speed reveal">
+        <div class="sticky-copy">
+          <p class="eyebrow">城市很少讓你一直開50</p>
+          <h3 class="phrase-title"><span class="phrase">在密集城市，</span><br><span class="phrase">路口比速限</span><span class="phrase">更會「掌控時間」</span></h3>
+          <p>下列是文章整理的市區平均速度。它們不是速限，而是車輛在整段旅程中的實際平均。</p>
+        </div>
+        <div class="speed-list">
+          <article class="speed-row" style="--speed:20.8%">
+            <div><span>巴黎</span><small>2024</small></div><div class="speed-meter"><i></i></div><strong>10.4</strong><em>km/h</em>
+          </article>
+          <article class="speed-row" style="--speed:33%">
+            <div><span>倫敦市中心</span><small>2025</small></div><div class="speed-meter"><i></i></div><strong>16.5</strong><em>km/h</em>
+          </article>
+          <article class="speed-row" style="--speed:42%">
+            <div><span>布魯塞爾</span><small>日間範圍中點</small></div><div class="speed-meter"><i></i></div><strong>18–24</strong><em>km/h</em>
+          </article>
+          <p class="annotation">速限50 km/h，不代表平均車速50 km/h。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="wales" class="chapter wales-section" data-nav="wales">
+      <div class="section-heading reveal">
+        <p class="eyebrow">02｜最大的實地測試之一</p>
+        <h2 class="phrase-title"><span class="phrase">威爾斯：</span><span class="phrase">慢了，</span><br><span class="phrase">但多數只差</span><span class="phrase">不到兩分鐘</span></h2>
+        <p>2023年9月，多數原30 mph道路改為20 mph。Transport for Wales以車載匿名資料比較實施前後。</p>
+      </div>
+
+      <div class="method-strip reveal">
+        <div><strong>15</strong><span>條監測路線</span></div>
+        <span class="times">×</span>
+        <div><strong>2</strong><span>行駛方向</span></div>
+        <span class="times">×</span>
+        <div><strong>2</strong><span>早／晚尖峰</span></div>
+        <span class="equals">＝</span>
+        <div class="total"><strong>60</strong><span>個比較案例</span></div>
+      </div>
+      <p class="precision-note reveal"><b>注意：</b>是60個比較案例，不是60條不同道路。</p>
+
+      <div class="wales-dashboard">
+        <article class="panel speed-change reveal">
+          <div class="panel-title">
+            <span>加權平均車速</span>
+            <small>受監測的20 mph主要通行道路</small>
+          </div>
+          <div class="before-after">
+            <div class="speed-number before"><strong>28.7</strong><span>mph</span><small>2023夏｜實施前</small></div>
+            <div class="down-arrow" aria-hidden="true">↓</div>
+            <div class="speed-number after"><strong>24.9</strong><span>mph</span><small>2024/25冬｜實施後</small></div>
+          </div>
+          <p class="delta">平均下降 <strong>3.8 mph</strong>，不是直接降到20 mph。</p>
+        </article>
+
+        <article class="panel distribution reveal">
+          <div class="panel-title">
+            <span>行程時間變化</span>
+            <small>2023春 → 2024秋</small>
+          </div>
+          <div class="dot-grid" id="dotGrid" aria-label="60個行程時間比較案例"></div>
+          <div class="legend">
+            <span><i class="dot under"></i>增加少於2分鐘：44</span>
+            <span><i class="dot over"></i>增加2–4分鐘：13</span>
+            <span><i class="dot flat"></i>未增加：3</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="route-highlight reveal">
+        <div>
+          <p class="eyebrow">最大增加案例</p>
+          <h3>Aberystwyth → Cardigan</h3>
+          <p>61公里的長距離路線，早尖峰平均行程由1:04:35增至1:08:23。</p>
+        </div>
+        <div class="route-time"><strong>+3:48</strong><span>相對增加 5.9%</span></div>
+      </div>
+
+      <div class="reliability reveal">
+        <div>
+          <p class="eyebrow">文章較少談到的另一面</p>
+          <h3>稍慢，卻更可預測</h3>
+          <p>60個案例中有45個行程時間變異下降。穩定的16分鐘，可能比12至22分鐘之間擺盪更有用。</p>
+        </div>
+        <div class="reliability-graphic" aria-label="行程時間可靠度示意">
+          <div class="range before-range"><span>實施前</span><i></i><b>較大變異</b></div>
+          <div class="range after-range"><span>實施後</span><i></i><b>較穩定</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety" class="chapter safety-section" data-nav="safety">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03｜多出的一分鐘換到什麼？</p>
+        <h2 class="phrase-title"><span class="phrase">速度不是</span><span class="phrase">線性的，</span><br><span class="phrase">碰撞能量</span><span class="phrase">也不是</span></h2>
+        <p>速度從30升到50 km/h是1.67倍，但相同車重下的動能約為2.78倍。</p>
+      </div>
+
+      <div class="stopping-stage reveal">
+        <div class="stage-toolbar">
+          <div class="stage-controls" role="group" aria-label="選擇速度">
+            <button class="speed-button active" data-speed="30" type="button" aria-pressed="true">30 km/h</button>
+            <button class="speed-button" data-speed="50" type="button" aria-pressed="false">50 km/h</button>
+          </div>
+          <button class="replay-button" id="replayBrake" type="button" aria-label="重播煞車動畫">重播動畫</button>
+        </div>
+        <div class="motion-status" aria-live="polite">
+          <i aria-hidden="true"></i>
+          <span id="motionStatus">車輛準備駛入</span>
+        </div>
+        <div class="stopping-road" id="stoppingRoad" data-speed="30">
+          <span class="approach-label">穩定行駛</span>
+          <span class="brake-point" id="brakePoint"><b>開始煞車</b><i aria-hidden="true"></i></span>
+          <span class="brake-trace" id="brakeTrace" aria-hidden="true"></span>
+          <span class="stop-point" id="stopPoint"><i aria-hidden="true"></i><b>完全停止</b></span>
+          <span class="stop-car" id="stopCar" aria-hidden="true"></span>
+          <div class="distance-bracket" aria-hidden="true"><i></i></div>
+          <div class="distance-label"><span>煞車至停止</span><strong id="stopDistance">13</strong><span>公尺</span></div>
+        </div>
+        <p class="fine-print">動畫呈現車輛先駛入、在標記處開始煞車，再減速滑行至停止。距離數值引用 Brussels Mobility；實際距離會受反應時間、路面、天候與車況影響。</p>
+      </div>
+
+      <div class="risk-comparison reveal">
+        <article>
+          <span class="risk-speed safe">30 km/h 撞擊</span>
+          <strong>5%</strong>
+          <p>行人死亡風險估計</p>
+        </article>
+        <div class="risk-line"><i></i><span>速度每增加1 km/h，死亡勝算約增加11%</span></div>
+        <article>
+          <span class="risk-speed danger">59 km/h 撞擊</span>
+          <strong>50%</strong>
+          <p>行人死亡風險估計</p>
+        </article>
+      </div>
+      <p class="precision-note reveal">這裡比較的是<b>實際撞擊速度</b>，不是道路標示的法定速限。資料為 Hussain et al.（2019）的模型估計。</p>
+
+      <div class="review-stats reveal">
+        <p class="eyebrow">40座歐洲城市回顧研究</p>
+        <div class="big-stats">
+          <div><strong>−23%</strong><span>事故</span></div>
+          <div><strong>−37%</strong><span>死亡</span></div>
+          <div><strong>−38%</strong><span>受傷</span></div>
+        </div>
+        <p>這些是城市整體實施後的彙整結果，不代表每座城市都會獲得相同幅度，也不能自動證明所有變化只由降速造成。</p>
+      </div>
+    </section>
+
+    <section class="chapter city-cases" data-nav="safety">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04｜結果並不整齊</p>
+        <h2 class="phrase-title"><span class="phrase">有改善，</span><span class="phrase">也有反例；</span><br><span class="phrase">這才是</span><span class="phrase">城市資料的</span><span class="phrase">真實樣貌</span></h2>
+      </div>
+
+      <div class="case-filter reveal" role="group" aria-label="城市案例篩選">
+        <button class="case-button active" data-filter="all" type="button">全部</button>
+        <button class="case-button" data-filter="safety" type="button">安全</button>
+        <button class="case-button" data-filter="mixed" type="button">混合結果</button>
+        <button class="case-button" data-filter="environment" type="button">環境</button>
+      </div>
+
+      <div class="case-grid" id="caseGrid">
+        <article class="case-card" data-tags="safety mixed">
+          <span class="city-code">BOL</span><h3>波隆那</h3>
+          <strong>−43.6%</strong><p>2024–2025道路死亡相較2022–2023下降。</p>
+          <small>但2025年行人死亡增至7人，自行車事故亦上升20.3%。</small>
+        </article>
+        <article class="case-card" data-tags="safety mixed">
+          <span class="city-code">WAL</span><h3>威爾斯</h3>
+          <strong>初步下降</strong><p>官方監測顯示實施後首12個月，20與30 mph道路傷亡下降26.2%。</p>
+          <small>報告明示：至少需要3年資料才能做穩健判斷。</small>
+        </article>
+        <article class="case-card" data-tags="safety">
+          <span class="city-code">HEL</span><h3>赫爾辛基</h3>
+          <strong>0</strong><p>截至2025年7月，連續12個月道路交通死亡為零。</p>
+          <small>多項交通政策共同作用，不能只歸因於30 km/h。</small>
+        </article>
+        <article class="case-card" data-tags="safety environment mixed">
+          <span class="city-code">AMS</span><h3>阿姆斯特丹</h3>
+          <strong>−11%</strong><p>新設30 km/h道路的機動車事故減少。</p>
+          <small>2026研究未測得可歸因於降速的NO₂改善。</small>
+        </article>
+        <article class="case-card" data-tags="safety mixed">
+          <span class="city-code">BRU</span><h3>布魯塞爾</h3>
+          <strong>時間無顯著差異</strong><p>12條典型路線未見顯著行程時間影響。</p>
+          <small>2024死亡數未低於前三年平均，重傷更高。</small>
+        </article>
+        <article class="case-card" data-tags="environment mixed">
+          <span class="city-code">PAR</span><h3>巴黎</h3>
+          <strong>≤0.5 dB</strong><p>2022年整體路網實測噪音改善有限。</p>
+          <small>特定河岸白天改善1.4 dB、夜間約3 dB。</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter tradeoffs" data-nav="evidence">
+      <div class="section-heading reveal">
+        <p class="eyebrow">05｜政策不只面對物理，也面對感受</p>
+        <h2 class="phrase-title"><span class="phrase">安全改善，</span><br><span class="phrase">不保證民眾</span><span class="phrase">會買單</span></h2>
+      </div>
+
+      <div class="opinion reveal">
+        <div class="poll">
+          <p>2020｜支持住宅區20 mph</p>
+          <div class="poll-bar"><i style="--value:81%"></i><strong>81%</strong></div>
+        </div>
+        <div class="poll">
+          <p>2024｜反對已實施政策</p>
+          <div class="poll-bar oppose"><i style="--value:72%"></i><strong>72%</strong></div>
+        </div>
+        <p class="fine-print">兩次調查的題目、範圍與時間不同，不能視為同一群人的前後態度變化。</p>
+      </div>
+
+      <div class="bus-callout reveal">
+        <div><span>公車營運的代價</span><strong>約 +20 秒／公里</strong></div>
+        <p>蘇黎世運輸規劃指引的假設值。部分路線可能需要增加車輛；阿姆斯特丹則回報延誤小於預期或未發生。主幹道與公車走廊需要逐路評估。</p>
+      </div>
+    </section>
+
+    <section id="evidence" class="chapter evidence-section" data-nav="evidence">
+      <div class="section-heading reveal">
+        <p class="eyebrow">06｜讀懂證據，而不是只收集數字</p>
+        <h2 class="phrase-title"><span class="phrase">「實施後下降」</span><span class="phrase">不等於</span><br><span class="phrase">「完全因政策</span><span class="phrase">而下降」</span></h2>
+      </div>
+
+      <div class="evidence-ladder reveal">
+        <article><span>1</span><div><h3>資料事實</h3><p>威爾斯60個比較案例中，57個平均行程時間增加。</p></div></article>
+        <article><span>2</span><div><h3>合理詮釋</h3><p>多數增加不到兩分鐘，因此對典型行程的影響可能有限。</p></div></article>
+        <article><span>3</span><div><h3>尚待證明的因果</h3><p>傷亡下降可能與降速相關，但也受交通量、天候、執法、道路改造與長期趨勢影響。</p></div></article>
+      </div>
+
+      <div class="metric-check reveal">
+        <h3>別只看平均車速</h3>
+        <div class="metric-tags">
+          <span>第85百分位車速</span><span>速度分布</span><span>停止時間占比</span><span>行程時間變異</span><span>尖峰／離峰</span><span>交通量</span>
+        </div>
+        <p>平均值很方便，也很會藏東西。好的評估要同時看分布、變異與不同道路情境。</p>
+      </div>
+    </section>
+
+    <section class="chapter design-section" data-nav="evidence">
+      <div class="section-heading reveal">
+        <p class="eyebrow">07｜從速限標誌走向道路設計</p>
+        <h2 class="phrase-title"><span class="phrase">讓30 km/h</span><span class="phrase">成為</span><br><span class="phrase">最自然的</span><span class="phrase">駕駛選擇</span></h2>
+        <p>如果道路寬闊筆直、視線毫無遮蔽，卻只靠一面30的牌子要求駕駛克制，實體介面的意符與規則其實互相矛盾。</p>
+      </div>
+
+      <div class="method-gallery">
+        <figure class="method-card reveal">
+          <div class="method-photo"><img src="assets/lane-narrowing.webp" alt="道路兩側緣石外推，使汽車通行空間明顯縮窄的街道設計示意" loading="lazy" width="1200" height="900"><span>AI 概念影像</span></div>
+          <figcaption><b>01</b><div><h3>車道窄化</h3><p>縮短行人穿越距離，也用空間尺度讓駕駛感覺「這裡不適合加速」。可透過路緣外推、停車帶或實體分隔達成。</p></div></figcaption>
+        </figure>
+
+        <figure class="method-card reveal">
+          <div class="method-photo"><img src="assets/raised-crossing.webp" alt="人行道高度連續延伸並跨越車道，汽車需經過緩坡的抬升式行人穿越道示意" loading="lazy" width="1200" height="900"><span>AI 概念影像</span></div>
+          <figcaption><b>02</b><div><h3>抬升式穿越道</h3><p>讓車輛「跨越人行空間」，而不是讓行人下到車道。垂直高差會實際迫使車輛減速，亦強化行人優先的空間語意。</p></div></figcaption>
+        </figure>
+
+        <figure class="method-card reveal">
+          <div class="method-photo"><img src="assets/chicane.webp" alt="交錯路緣外推形成S形車輛行駛路徑的曲折車道設計示意" loading="lazy" width="1200" height="900"><span>AI 概念影像</span></div>
+          <figcaption><b>03</b><div><h3>曲折車道</h3><p>以交錯的路緣外推或安全島形成S形行車路徑，打斷長直線帶來的加速暗示。轉折尺度必須兼顧公車與緊急車輛。</p></div></figcaption>
+        </figure>
+
+        <figure class="method-card reveal">
+          <div class="method-photo"><img src="assets/trees-planting.webp" alt="街道樹與路緣植栽形成視覺窄化並縮短穿越距離的街道設計示意" loading="lazy" width="1200" height="900"><span>AI 概念影像</span></div>
+          <figcaption><b>04</b><div><h3>植栽與街道樹</h3><p>樹冠與植栽帶建立邊界感，使道路在視覺上變窄；搭配路緣外推時，還能縮短穿越距離。需維持路口視距與照明。</p></div></figcaption>
+        </figure>
+
+        <figure class="method-card reveal">
+          <div class="method-photo"><img src="assets/shared-surface.webp" alt="無高差路緣並以連續鋪面供行人自行車和低速車輛共同使用的街道示意" loading="lazy" width="1200" height="900"><span>AI 概念影像</span></div>
+          <figcaption><b>05</b><div><h3>共享鋪面</h3><p>取消傳統車道與人行道的明顯高差，以材質、家具和植栽暗示不同使用區。適合低流量環境，無障礙辨識與視障者導引需特別設計。</p></div></figcaption>
+        </figure>
+      </div>
+
+      <blockquote class="hmw reveal">
+        <span>HOW MIGHT WE</span>
+        <p>我們如何透過街道空間、環境線索與交通服務的重新設計，在維持合理移動效率的同時，引導駕駛者自然降低車速，並提升所有道路使用者的安全與生活品質？</p>
+      </blockquote>
+    </section>
+
+    <section class="chapter conclusion" data-nav="evidence">
+      <div class="conclusion-inner reveal">
+        <p class="eyebrow">結論</p>
+        <h2 class="phrase-title"><span class="phrase">典型城市行程</span><span class="phrase">通常只多</span><span class="phrase">一、兩分鐘；</span><br><em><span class="phrase">但是否值得，</span><span class="phrase">不只是一道</span><span class="phrase">除法題。</span></em></h2>
+        <p>30 km/h最適合行人、騎士頻繁出現的住宅與商業街道。主幹道、公車走廊與人車完全分離道路，則需要逐路評估。政策成敗也取決於道路是否真的被設計成「開30很自然」。</p>
+        <a class="primary-link" href="#time">用你的行程再算一次</a>
+      </div>
+    </section>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">資料來源與判讀範圍</h2>
+      <ol>
+        <li><a href="https://www.citiesforum.org/news/30-vs-50-kmh-how-much-time-do-you-lose" target="_blank" rel="noreferrer">Cities Forum：30 or 50 km/h? How much time drivers really lose in a slower city</a>（本文的城市案例與跨城市彙整來源）</li>
+        <li><a href="assets/20mph-National-Monitoring-Report_July-2025_ENG.pdf" target="_blank">Transport for Wales：Default 20mph speed limit on restricted roads — National Monitoring Report（July 2025）</a>（威爾斯數據已對照官方報告）</li>
+        <li>Hussain et al.（2019）, <i>Pedestrian injury severity and vehicle impact speed</i>, Accident Analysis &amp; Prevention。</li>
+        <li>Yannis &amp; Michelaraki（2024），歐洲40座城市之30 km/h政策回顧研究。</li>
+      </ol>
+      <p>除威爾斯官方報告外，其他城市數據依據使用者提供的 Cities Forum 文章整理，尚未在本網站製作過程中逐筆回溯其原始研究。資料顯示關聯，不應自動解讀為單一政策的因果效果。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-credit">
+      <p>本網頁作者為<strong>陳靜儀 Ching-I Chen</strong> <span aria-hidden="true">|</span> 國立臺北科技大學（NTUT）</p>
+      <p>僅供設計研究與教學使用；課程教學創新設計碩士班「數據啟發設計思考 <span lang="en">Data-Informed Design Thinking</span>」互動資料敘事主題。</p>
+      <p>聯絡方式：<a href="mailto:cic@mail.ntut.edu.tw">cic@mail.ntut.edu.tw</a></p>
+    </div>
+    <a class="footer-top" href="#top">回到頁首</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
