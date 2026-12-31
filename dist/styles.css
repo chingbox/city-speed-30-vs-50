@@ -160,12 +160,12 @@ input[type="range"] { width: 100%; accent-color: var(--yellow); }
 .motion-status i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px rgba(83,209,155,.1); }
 .motion-status.is-braking i { background: var(--red); box-shadow: 0 0 0 5px rgba(255,101,95,.11); }
 .motion-status.is-stopped i { background: var(--yellow); box-shadow: 0 0 0 5px rgba(242,209,61,.1); }
-.stopping-road { --brake-x: 24%; --stop-x: 54%; --label-x: 39%; position: relative; height: 260px; margin-top: .75rem; background: linear-gradient(180deg,#222a2d,#283134 55%,#20272a); border-block: 1px solid #404b4e; overflow: hidden; }
-.stopping-road[data-speed="50"] { --stop-x: 86%; --label-x: 55%; }
+.stopping-road { --hazard-x: 12%; --brake-x: 34.4%; --stop-x: 48.4%; --label-x: 41.4%; position: relative; height: 260px; margin-top: .75rem; background: linear-gradient(180deg,#222a2d,#283134 55%,#20272a); border-block: 1px solid #404b4e; overflow: hidden; }
+.stopping-road[data-speed="50"] { --brake-x: 51.2%; --stop-x: 87.6%; --label-x: 69.4%; }
 .stopping-road::before { content: ""; position: absolute; top: 47%; left: 0; right: 0; border-top: 3px dashed rgba(255,255,255,.26); }
 .stopping-road::after { content: ""; position: absolute; left: 0; right: 0; top: 67%; border-top: 1px solid rgba(255,255,255,.08); }
-.approach-label { position: absolute; left: 2.5%; top: 1.1rem; color: #a9b4b1; font-size: .75rem; letter-spacing: .08em; }
-.approach-label::after { content: ""; display: inline-block; width: 2.8rem; margin-left: .6rem; border-top: 1px solid #64706d; vertical-align: middle; }
+
+
 .brake-point { position: absolute; z-index: 3; left: var(--brake-x); top: 1rem; bottom: 31%; width: 0; color: var(--red); }
 .brake-point b { position: absolute; left: 0; top: 0; transform: translateX(-50%); padding: .25rem .45rem; border: 1px solid rgba(255,101,95,.55); background: rgba(17,21,24,.88); white-space: nowrap; font-size: .72rem; letter-spacing: .05em; }
 .brake-point i { position: absolute; left: -1px; top: 2.2rem; bottom: 0; border-left: 2px dashed var(--red); }
@@ -239,10 +239,9 @@ footer { display: flex; align-items: flex-start; justify-content: space-between;
   .stopping-stage { padding: 1.2rem; }
   .stage-toolbar { align-items: flex-start; }
   .replay-button { padding-inline: .65rem; }
-  .stopping-road { --brake-x: 27%; --stop-x: 61%; --label-x: 44%; height: 245px; margin-inline: -.2rem; }
-  .stopping-road[data-speed="50"] { --stop-x: 88%; --label-x: 57.5%; }
-  .approach-label::after { width: 1rem; }
-  .brake-point b { transform: translateX(-35%); }
+  .stopping-road { height: 245px; margin-inline: -.2rem; }
+
+  .brake-point b { letter-spacing: 0; }
   .distance-label { font-size: .7rem; }
   .distance-label strong { font-size: 1.7rem; }
   footer { flex-direction: column; gap: 1.2rem; padding-block: 2rem; }
@@ -250,4 +249,29 @@ footer { display: flex; align-items: flex-start; justify-content: space-between;
   .brand > span:last-child { display: none; }
   .language-switch { margin-left: auto; }
   html[lang="en"] .section-heading h2 { font-size: clamp(2rem, 9.5vw, 2.75rem); }
+}
+
+/* Section 03: every metre spans 2.8% of the same road. */
+.distance-question { margin: 0 0 1.25rem; font-size: clamp(1.1rem, 3vw, 1.55rem); text-wrap: balance; }
+.hazard-point { position:absolute; left:var(--hazard-x); top:4.9rem; bottom:31%; border-left:1px dashed var(--green); }
+.hazard-point b { position:absolute; top:-1.45rem; left:-.7rem; white-space:nowrap; color:var(--green); font-size:.75rem; }
+.reaction-strip { position:absolute; top:calc(47% + 10px); left:var(--hazard-x); width:calc(var(--brake-x) - var(--hazard-x)); border-top:4px dotted var(--green); }
+.reaction-bracket { left:var(--hazard-x); width:calc(var(--brake-x) - var(--hazard-x)); border-color:var(--green); }
+.reaction-bracket i { border-color:var(--green); }
+.reaction-label { left:calc((var(--hazard-x) + var(--brake-x)) / 2); }
+.reaction-label strong { color:var(--green); }
+.phase-key { width:100%; border-collapse:collapse; margin:1rem 0; font-size:clamp(.78rem,2vw,.95rem); font-variant-numeric:tabular-nums; }
+.phase-key th,.phase-key td { padding:.55rem .25rem; text-align:center; border-bottom:1px solid var(--line); }
+.phase-key th:first-child { text-align:left; white-space:nowrap; }
+.phase-key tr > :nth-child(2) { color:var(--green); }
+.phase-key tr > :nth-child(3) { color:var(--yellow); }
+.distance-takeaway { line-height:1.65; margin:1rem 0; }
+.stopping-stage .fine-print a { text-decoration:underline; text-underline-offset:.2em; }
+@media(max-width:540px) {
+  .stopping-road .distance-label strong { font-size:1.18rem; }
+  .stopping-road .distance-label { gap:.16rem; }
+  .stopping-road .stop-point b { bottom:-1.2rem; }
+  .stopping-road .hazard-point { top:4.55rem; }
+  .stopping-road .hazard-point b { left:-1.5rem; font-size:.66rem; }
+  .stopping-road .brake-point b { font-size:.66rem; }
 }

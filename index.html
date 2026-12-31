@@ -6,7 +6,7 @@
   <meta name="description" content="30 或 50 km/h？以威爾斯官方監測與歐洲城市資料，理解慢速城市真正付出的時間與換得的安全。">
   <meta name="theme-color" content="#0b0f12">
   <title>30 或 50 km/h？慢速城市的時間真相</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=phases1">
 </head>
 <body>
   <a class="skip-link" href="#story">跳到主要內容</a>
@@ -181,6 +181,7 @@
       </div>
 
       <div class="stopping-stage reveal">
+        <h3 class="distance-question">踩下煞車後，車子還會往前多遠？</h3>
         <div class="stage-toolbar">
           <div class="stage-controls" role="group" aria-label="選擇速度">
             <button class="speed-button active" data-speed="30" type="button" aria-pressed="true">30 km/h</button>
@@ -193,15 +194,26 @@
           <span id="motionStatus">車輛準備駛入</span>
         </div>
         <div class="stopping-road" id="stoppingRoad" data-speed="30">
-          <span class="approach-label">穩定行駛</span>
+          <span class="hazard-point" id="hazardPoint"><b>察覺危險</b></span>
+          <span class="reaction-strip" aria-hidden="true"></span>
           <span class="brake-point" id="brakePoint"><b>開始煞車</b><i aria-hidden="true"></i></span>
           <span class="brake-trace" id="brakeTrace" aria-hidden="true"></span>
           <span class="stop-point" id="stopPoint"><i aria-hidden="true"></i><b>完全停止</b></span>
           <span class="stop-car" id="stopCar" aria-hidden="true"></span>
           <div class="distance-bracket" aria-hidden="true"><i></i></div>
-          <div class="distance-label"><span>煞車至停止</span><strong id="stopDistance">13</strong><span>公尺</span></div>
+          <div class="distance-bracket reaction-bracket" aria-hidden="true"><i></i></div>
+          <div class="distance-label reaction-label"><strong id="reactionDistance">8</strong> m</div>
+          <div class="distance-label"><strong id="stopDistance">5</strong> m</div>
         </div>
-        <p class="fine-print">動畫呈現車輛先駛入、在標記處開始煞車，再減速滑行至停止。距離數值引用 Brussels Mobility；實際距離會受反應時間、路面、天候與車況影響。</p>
+        <table class="phase-key">
+          <thead><tr><td></td><th scope="col">反應距離</th><th scope="col">煞車距離</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">30 km/h</th><td>8 m</td><td>5 m</td></tr>
+            <tr><th scope="row">50 km/h</th><td>14 m</td><td>13 m</td></tr>
+          </tbody>
+        </table>
+        <p class="distance-takeaway">在這個例子中，時速 50 公里比時速 30 公里多了 6 公尺的反應距離，踩下煞車後還要多走 8 公尺。</p>
+        <p class="fine-print"><span>距離參考布魯塞爾官方示例，兩種速度採相同比例尺。車身大小與動畫時間僅供示意。實際距離因反應時間、路況、天候與車況而異。</span> <a href="https://be.brussels/en/transport-mobility/road-safety/safety-tips/limited-speed-everyone-benefits" target="_blank" rel="noopener"><span>資料來源</span> · Brussels Mobility ↗</a></p>
       </div>
 
       <div class="risk-comparison reveal">
@@ -392,6 +404,6 @@
     <a class="footer-top" href="#top">回到頁首</a>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=phases1"></script>
 </body>
 </html>

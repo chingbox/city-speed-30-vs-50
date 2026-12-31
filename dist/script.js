@@ -81,12 +81,16 @@ const ENGLISH_TEXT = {
   '速度從30升到50 km/h是1.67倍，但相同車重下的動能約為2.78倍。': 'Going from 30 to 50 km/h is a 1.67× increase in speed, but roughly 2.78× the kinetic energy at the same vehicle mass.',
   '重播動畫': 'Replay animation',
   '車輛準備駛入': 'Vehicle ready to enter',
-  '穩定行駛': 'Steady approach',
+  '踩下煞車後，車子還會往前多遠？': 'How far does a car travel after braking begins?',
+  '察覺危險': 'Hazard spotted',
+  '反應距離': 'Reaction distance',
+  '煞車距離': 'Braking distance',
+  '在這個例子中，時速 50 公里比時速 30 公里多了 6 公尺的反應距離，踩下煞車後還要多走 8 公尺。': 'Compared with 30 km/h, the car at 50 km/h travels 6 m farther before braking and 8 m farther while braking.',
+  '距離參考布魯塞爾官方示例，兩種速度採相同比例尺。車身大小與動畫時間僅供示意。實際距離因反應時間、路況、天候與車況而異。': 'Distances follow the Brussels example and use the same scale for both speeds. Car size and timing are illustrative. Actual distances depend on reaction time, road conditions, weather and vehicle condition.',
+  '資料來源': 'Source',
   '開始煞車': 'Braking begins',
   '完全停止': 'Full stop',
-  '煞車至停止': 'Braking to stop',
   '公尺': 'metres',
-  '動畫呈現車輛先駛入、在標記處開始煞車，再減速滑行至停止。距離數值引用 Brussels Mobility；實際距離會受反應時間、路面、天候與車況影響。': 'The animation shows a vehicle entering, braking at the marker, then decelerating to a stop. Distances are cited from Brussels Mobility; real results vary with reaction time, road surface, weather and vehicle condition.',
   '30 km/h 撞擊': 'Impact at 30 km/h',
   '59 km/h 撞擊': 'Impact at 59 km/h',
   '行人死亡風險估計': 'Estimated pedestrian fatality risk',
@@ -346,8 +350,17 @@ function playStoppingAnimation() {
   const carHalf = stopCar.offsetWidth / 2;
   const approachEnd = Math.max(0, brakePoint - carHalf);
   const stopAt = Math.max(approachEnd, stopPoint - carHalf);
-  const approachDuration = 1150;
-  const brakingDuration = fast ? 2050 : 1450;
+  const hazard = $('#hazardPoint').offsetLeft;
+  const reaction = fast ? 14 : 8;
+  const braking = fast ? 13 : 5;
+  const entry = Math.round(1000 * (hazard + 70 - carHalf) / Math.max(1, brakePoint - hazard));
+  const approachDuration = entry + 1000;
+  const brakingDuration = Math.round(2000 * braking / reaction);
+  const stopped = () => currentLanguage === 'en'
+    ? `Full stop · Reaction: ${reaction} m · Braking: ${braking} m`
+    : `完全停止｜反應距離 ${reaction} 公尺・煞車距離 ${braking} 公尺`;
+  $('#reactionDistance').textContent = reaction;
+  $('#stopDistance').textContent = braking;
 
   stopCar.style.left = '-70px';
   brakeTrace.style.width = '0px';
@@ -358,15 +371,16 @@ function playStoppingAnimation() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     stopCar.style.left = `${stopAt}px`;
     brakeTrace.style.width = `${Math.max(0, stopPoint - brakePoint)}px`;
-    setMotionStatus(currentLanguage === 'en'
-      ? `Full stop | distance ${fast ? '26' : '13'} metres`
-      : `完全停止｜距離 ${fast ? '26' : '13'} 公尺`, 'stopped');
+    setMotionStatus(stopped(), 'stopped');
     return;
   }
 
+  motionTimers.push(setTimeout(() => setMotionStatus(
+    currentLanguage === 'en' ? 'Hazard spotted · Reacting' : '察覺危險，尚未踩下煞車'
+  ), entry));
   carAnimation = stopCar.animate([
     { left: '-70px', offset: 0, easing: 'linear' },
-    { left: `${approachEnd}px`, offset: approachDuration / (approachDuration + brakingDuration), easing: 'cubic-bezier(.08,.72,.2,1)' },
+    { left: `${approachEnd}px`, offset: approachDuration / (approachDuration + brakingDuration), easing: 'cubic-bezier(.333,.667,.667,1)' },
     { left: `${stopAt}px`, offset: 1 }
   ], {
     duration: approachDuration + brakingDuration,
@@ -379,7 +393,7 @@ function playStoppingAnimation() {
   ], {
     delay: approachDuration,
     duration: brakingDuration,
-    easing: 'cubic-bezier(.08,.72,.2,1)',
+    easing: 'cubic-bezier(.333,.667,.667,1)',
     fill: 'forwards'
   });
 
@@ -388,22 +402,18 @@ function playStoppingAnimation() {
     'braking'
   ), approachDuration));
   motionTimers.push(setTimeout(() => setMotionStatus(
-    currentLanguage === 'en'
-      ? `Full stop | distance ${fast ? '26' : '13'} metres`
-      : `完全停止｜距離 ${fast ? '26' : '13'} 公尺`,
+    stopped(),
     'stopped'
   ), approachDuration + brakingDuration));
 }
 
 function selectSpeed(speed) {
-  const fast = speed === '50';
-  $$('.speed-button').forEach(btn => {
+  $('.speed-button').forEach(btn => {
     const selected = btn.dataset.speed === speed;
     btn.classList.toggle('active', selected);
     btn.setAttribute('aria-pressed', String(selected));
   });
   stoppingRoad.dataset.speed = speed;
-  $('#stopDistance').textContent = fast ? '26' : '13';
   requestAnimationFrame(playStoppingAnimation);
 }
 
@@ -419,6 +429,14 @@ const stoppingObserver = new IntersectionObserver((entries, observer) => {
   observer.disconnect();
 }, { threshold: .45 });
 stoppingObserver.observe($('.stopping-stage'));
+if ('ResizeObserver' in window) {
+  let width = stoppingRoad.clientWidth;
+  new ResizeObserver(() => {
+    if (width === stoppingRoad.clientWidth) return;
+    width = stoppingRoad.clientWidth;
+    playStoppingAnimation();
+  }).observe(stoppingRoad);
+}
 
 $$('.case-button').forEach(button => {
   button.addEventListener('click', () => {
