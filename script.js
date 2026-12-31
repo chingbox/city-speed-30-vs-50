@@ -408,7 +408,7 @@ function playStoppingAnimation() {
 }
 
 function selectSpeed(speed) {
-  $('.speed-button').forEach(btn => {
+  $$('.speed-button').forEach(btn => {
     const selected = btn.dataset.speed === speed;
     btn.classList.toggle('active', selected);
     btn.setAttribute('aria-pressed', String(selected));
